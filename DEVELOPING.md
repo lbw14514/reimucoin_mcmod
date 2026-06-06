@@ -65,4 +65,4 @@ gradlew.bat                           Windows Gradle Wrapper 脚本
 
 ## 许可
 
-MIT 详见 LICENSE 作者 雾雨卢本伟 贡献者 Lonmo
+MIT 详见 LICENSE 作者 宇佐煎香鱼 贡献者 Lonmo

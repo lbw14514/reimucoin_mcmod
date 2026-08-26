@@ -7,7 +7,7 @@ modId = "money"
 version = "${version}"
 displayName = "灵梦货币"
 authors = "money"
-description = '''一个简单的货币物品。'''
+description = '''一个简单的货币物品。和一些小彩蛋~'''
 
 [[dependencies.money]]
 modId = "neoforge"

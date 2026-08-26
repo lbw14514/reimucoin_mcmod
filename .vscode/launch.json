@@ -12,11 +12,11 @@
       "projectName": "money",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\admin\\Desktop\\money\\build\\moddev\\clientRunProgramArgs.txt"
+        "@S:\\Github\\reimucoin_mcmod\\build\\moddev\\clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\admin\\Desktop\\money\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003dmoney%%C:\\Users\\admin\\Desktop\\money\\bin\\main"
+        "@S:\\Github\\reimucoin_mcmod\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmoney%%S:\\Github\\reimucoin_mcmod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -34,11 +34,11 @@
       "projectName": "money",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\admin\\Desktop\\money\\build\\moddev\\dataRunProgramArgs.txt"
+        "@S:\\Github\\reimucoin_mcmod\\build\\moddev\\dataRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\admin\\Desktop\\money\\build\\moddev\\dataRunVmArgs.txt",
-        "-Dfml.modFolders\u003dmoney%%C:\\Users\\admin\\Desktop\\money\\bin\\main"
+        "@S:\\Github\\reimucoin_mcmod\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmoney%%S:\\Github\\reimucoin_mcmod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -56,11 +56,11 @@
       "projectName": "money",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\admin\\Desktop\\money\\build\\moddev\\serverRunProgramArgs.txt"
+        "@S:\\Github\\reimucoin_mcmod\\build\\moddev\\serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\admin\\Desktop\\money\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003dmoney%%C:\\Users\\admin\\Desktop\\money\\bin\\main"
+        "@S:\\Github\\reimucoin_mcmod\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmoney%%S:\\Github\\reimucoin_mcmod\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},

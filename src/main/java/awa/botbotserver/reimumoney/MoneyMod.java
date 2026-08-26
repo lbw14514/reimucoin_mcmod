@@ -1,4 +1,4 @@
-package com.example.money;
+package awa.botbotserver.reimumoney;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;

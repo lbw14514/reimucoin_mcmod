@@ -1,0 +1,12 @@
+{
+  "item.money.reimu_coin": "Reimu Coin",
+  "item.money.mu_coin_sword": "Mu-Coin Sword",
+  "item.money.mu_coin_sword.stage": "Stage: %1$s | Damage: %2$s | Kills: %3$s",
+  "item.money.mu_coin_sword.stage1": "Stage 1",
+  "item.money.mu_coin_sword.stage2": "Stage 2",
+  "item.money.mu_coin_sword.stage3": "Stage 3",
+  "item.money.mu_coin_sword.lore1": "A weapon crafted from Reimu Coins,",
+  "item.money.mu_coin_sword.lore2": "Hmm ~ does it smell like money?",
+  "item.money.mu_coin_sword.lore3": "[Or is it just cheap?]",
+  "item.money.enchanted_reimu": "Enchanted Reimu"
+}

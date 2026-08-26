@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "money:item/reimu_coin"
+    "layer0": "rumemoney:item/reimu_coin"
   }
 }

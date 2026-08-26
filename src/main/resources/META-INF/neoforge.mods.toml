@@ -3,20 +3,20 @@ loaderVersion = "[4,)"
 license = "All Rights Reserved"
 
 [[mods]]
-modId = "money"
+modId = "rumemoney"
 version = "${version}"
 displayName = "灵梦货币"
 authors = "money"
 description = '''一个简单的货币物品。和一些小彩蛋~'''
 
-[[dependencies.money]]
+[[dependencies.rumemoney]]
 modId = "neoforge"
 type = "required"
 versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.money]]
+[[dependencies.rumemoney]]
 modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1,1.22)"

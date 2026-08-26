@@ -5,7 +5,7 @@ import net.neoforged.fml.common.Mod;
 
 @Mod(MoneyMod.MOD_ID)
 public class MoneyMod {
-    public static final String MOD_ID = "money";
+    public static final String MOD_ID = "rumemoney";
 
     public MoneyMod(IEventBus modEventBus) {
         ModItems.register(modEventBus);

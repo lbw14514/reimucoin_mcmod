@@ -1,4 +1,9 @@
 贴图随便找的 如果有问题的话来联系我（x
+
+# 获得物品
+
+/give @p reimu_coin
+
 # 灵梦货币
 
 一个基于 NeoForge 的 Minecraft 1.21.1 简单货币模组。

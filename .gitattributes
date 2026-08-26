@@ -1,0 +1,5 @@
+# Unix shell scripts must stay LF, otherwise CI on Linux breaks
+gradlew text eol=lf
+
+# Windows batch stays CRLF
+*.bat text eol=crlf

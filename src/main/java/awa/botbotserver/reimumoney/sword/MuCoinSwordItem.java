@@ -173,23 +173,23 @@ public class MuCoinSwordItem extends Item {
         List<Component> loreLines = new ArrayList<>();
 
         String stageKey = switch (tier) {
-            case 1 -> "item.money.mu_coin_sword.stage1";
-            case 2 -> "item.money.mu_coin_sword.stage2";
-            case 3 -> "item.money.mu_coin_sword.stage3";
-            default -> "item.money.mu_coin_sword.stage1";
+            case 1 -> "item.rumemoney.mu_coin_sword.stage1";
+            case 2 -> "item.rumemoney.mu_coin_sword.stage2";
+            case 3 -> "item.rumemoney.mu_coin_sword.stage3";
+            default -> "item.rumemoney.mu_coin_sword.stage1";
         };
 
         loreLines.add(Component.translatable(
-                "item.money.mu_coin_sword.stage",
+                "item.rumemoney.mu_coin_sword.stage",
                 Component.translatable(stageKey),
                 String.format("%.1f", getDamageForTier(tier)),
                 kills
         ).withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
 
         loreLines.add(Component.empty());
-        loreLines.add(Component.translatable("item.money.mu_coin_sword.lore1").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
-        loreLines.add(Component.translatable("item.money.mu_coin_sword.lore2").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
-        loreLines.add(Component.translatable("item.money.mu_coin_sword.lore3").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
+        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore1").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
+        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore2").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
+        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore3").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
 
         stack.set(DataComponents.LORE, new ItemLore(loreLines));
     }

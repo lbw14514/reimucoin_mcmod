@@ -1,24 +1,23 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.107'
 }
 
-version = '0.1.1'
-group = 'awa.botbotserver.reimumoney'
+version = project.mod_version
+group = project.maven_group
 
 repositories {
     mavenCentral()
 }
 
 base {
-    archivesName = 'reimumoney'
+    archivesName = project.archives_name
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = '21.1.172'
+    version = project.neo_version
 
     runs {
         client {
@@ -33,7 +32,7 @@ neoForge {
     }
 
     mods {
-        money {
+        rumemoney {
             sourceSet(sourceSets.main)
         }
     }

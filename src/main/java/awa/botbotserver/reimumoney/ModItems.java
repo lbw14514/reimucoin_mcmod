@@ -19,7 +19,7 @@ public final class ModItems {
             props -> new MuCoinSwordItem(props),
             new Item.Properties()
                     .stacksTo(1)
-                    .durability(8989)
+                    .durability(MuCoinSwordItem.MAX_DURABILITY)
                     .attributes(MuCoinSwordItem.createAttributes())
     );
 

@@ -23,17 +23,26 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class MuCoinSwordItem extends Item {
 
     private static final String KILLS_KEY = "kills";
+    private static final String INIT_KEY = "initialized";
+    /** Shared between the item registration durability and getMaxDamage; keep them in sync. */
+    public static final int MAX_DURABILITY = 8989;
     private static final double DAMAGE_TIER1 = 8.9;
     private static final double DAMAGE_TIER2 = 18.9;
     private static final double DAMAGE_TIER3 = 89.0;
     private static final int KILLS_TIER2 = 100;
     private static final int KILLS_TIER3 = 1000;
-    private static final double BASE_ATTACK_DAMAGE = 8.9;
     private static final double ATTACK_SPEED = -2.4;
+    private static final int ENCH_LOOTING_LEVEL = 3;
+    private static final int ENCH_FIRE_ASPECT_LEVEL = 2;
+    private static final int ENCH_UNBREAKING_LEVEL = 10;
+    private static final int ENCH_SWEEPING_EDGE_LEVEL = 8;
+    private static final int NAME_COLOR = 0xFF0000;
+    private static final int LORE_COLOR = 0xFF6B6B;
 
     public MuCoinSwordItem(Properties properties) {
         super(properties);
@@ -41,18 +50,22 @@ public class MuCoinSwordItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable(getDescriptionId(stack)).withStyle(style -> style.withColor(0xFF0000));
+        return Component.translatable(getDescriptionId(stack)).withStyle(style -> style.withColor(NAME_COLOR));
     }
 
-    public static ItemAttributeModifiers createAttributes() {
+    private static ItemAttributeModifiers attributeModifiers(double damage) {
         return ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE,
-                        new AttributeModifier(BASE_ATTACK_DAMAGE_ID, BASE_ATTACK_DAMAGE, AttributeModifier.Operation.ADD_VALUE),
+                        new AttributeModifier(BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED,
                         new AttributeModifier(BASE_ATTACK_SPEED_ID, ATTACK_SPEED, AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .build();
+    }
+
+    public static ItemAttributeModifiers createAttributes() {
+        return attributeModifiers(DAMAGE_TIER1);
     }
 
     @Override
@@ -63,6 +76,12 @@ public class MuCoinSwordItem extends Item {
     }
 
     private static void ensureInitialized(ItemStack stack, HolderLookup.Provider registries) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (data != null && data.copyTag().contains(INIT_KEY, CompoundTag.TAG_BYTE)) {
+            // Components were written once at registration; updating them on every
+            // server tick only churned the item's data for no benefit.
+            return;
+        }
         ItemEnchantments enchantments = stack.get(DataComponents.ENCHANTMENTS);
         if (enchantments == null || enchantments.isEmpty()) {
             applyDefaultEnchantments(stack, registries);
@@ -73,6 +92,7 @@ public class MuCoinSwordItem extends Item {
             updateAttributes(stack);
         }
         updateLore(stack);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putByte(INIT_KEY, (byte) 1));
     }
 
     @Override
@@ -87,28 +107,13 @@ public class MuCoinSwordItem extends Item {
 
     @Override
     public int getMaxDamage(ItemStack stack) {
-        return 8989;
-    }
-
-    @Override
-    public float getDestroySpeed(ItemStack stack, net.minecraft.world.level.block.state.BlockState state) {
-        return 1.0f;
+        return MAX_DURABILITY;
     }
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
         return true;
-    }
-
-    public static float getTierDamageBonus(ItemStack stack) {
-        int kills = getKills(stack);
-        if (kills >= KILLS_TIER3) {
-            return (float) (DAMAGE_TIER3 - DAMAGE_TIER1);
-        } else if (kills >= KILLS_TIER2) {
-            return (float) (DAMAGE_TIER2 - DAMAGE_TIER1);
-        }
-        return 0.0F;
     }
 
     public static int getKills(ItemStack stack) {
@@ -121,21 +126,12 @@ public class MuCoinSwordItem extends Item {
     public static void setKills(ItemStack stack, int kills) {
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(KILLS_KEY, kills));
         updateAttributes(stack);
+        updateLore(stack);
     }
 
     public static void updateAttributes(ItemStack stack) {
-        int kills = getKills(stack);
-        double damage = getDamageForTier(getTier(kills));
-
-        ItemAttributeModifiers modifiers = ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE,
-                        new AttributeModifier(BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED,
-                        new AttributeModifier(BASE_ATTACK_SPEED_ID, ATTACK_SPEED, AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.MAINHAND)
-                .build();
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, modifiers);
+        stack.set(DataComponents.ATTRIBUTE_MODIFIERS,
+                attributeModifiers(getDamageForTier(getTier(getKills(stack)))));
     }
 
     public static int getTier(int kills) {
@@ -159,10 +155,10 @@ public class MuCoinSwordItem extends Item {
 
     public static void applyDefaultEnchantments(ItemStack stack, HolderLookup.Provider registries) {
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        mutable.set(lookupEnchantment(registries, Enchantments.LOOTING), 3);
-        mutable.set(lookupEnchantment(registries, Enchantments.FIRE_ASPECT), 2);
-        mutable.set(lookupEnchantment(registries, Enchantments.UNBREAKING), 10);
-        mutable.set(lookupEnchantment(registries, Enchantments.SWEEPING_EDGE), 8);
+        mutable.set(lookupEnchantment(registries, Enchantments.LOOTING), ENCH_LOOTING_LEVEL);
+        mutable.set(lookupEnchantment(registries, Enchantments.FIRE_ASPECT), ENCH_FIRE_ASPECT_LEVEL);
+        mutable.set(lookupEnchantment(registries, Enchantments.UNBREAKING), ENCH_UNBREAKING_LEVEL);
+        mutable.set(lookupEnchantment(registries, Enchantments.SWEEPING_EDGE), ENCH_SWEEPING_EDGE_LEVEL);
         stack.set(DataComponents.ENCHANTMENTS, mutable.toImmutable());
     }
 
@@ -182,14 +178,14 @@ public class MuCoinSwordItem extends Item {
         loreLines.add(Component.translatable(
                 "item.rumemoney.mu_coin_sword.stage",
                 Component.translatable(stageKey),
-                String.format("%.1f", getDamageForTier(tier)),
+                String.format(Locale.ROOT, "%.1f", getDamageForTier(tier)),
                 kills
-        ).withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
+        ).withStyle(style -> style.withColor(LORE_COLOR).withItalic(false)));
 
         loreLines.add(Component.empty());
-        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore1").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
-        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore2").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
-        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore3").withStyle(style -> style.withColor(0xFF6B6B).withItalic(false)));
+        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore1").withStyle(style -> style.withColor(LORE_COLOR).withItalic(false)));
+        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore2").withStyle(style -> style.withColor(LORE_COLOR).withItalic(false)));
+        loreLines.add(Component.translatable("item.rumemoney.mu_coin_sword.lore3").withStyle(style -> style.withColor(LORE_COLOR).withItalic(false)));
 
         stack.set(DataComponents.LORE, new ItemLore(loreLines));
     }

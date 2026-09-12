@@ -22,7 +22,6 @@ public class ModEvents {
         if (!attacker.level().isClientSide) {
             int kills = MuCoinSwordItem.getKills(heldItem);
             MuCoinSwordItem.setKills(heldItem, kills + 1);
-            MuCoinSwordItem.updateLore(heldItem);
         }
     }
 }

@@ -69,7 +69,7 @@ build\libs\
 ```text
 src/main/java/                    Java 源代码
 src/main/resources/               模组元数据和资源
-src/main/resources/assets/money/  语言、模型和纹理
+src/main/resources/assets/rumemoney/  语言、模型和纹理
 build.gradle                      Gradle 构建配置
 settings.gradle                   Gradle 项目配置
 gradlew.bat                       Windows Gradle Wrapper

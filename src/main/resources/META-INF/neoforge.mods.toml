@@ -1,12 +1,12 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "All Rights Reserved"
+license = "MIT"
 
 [[mods]]
 modId = "rumemoney"
 version = "${version}"
 displayName = "灵梦货币"
-authors = "lbw14514"
+authors = "雾雨卢本伟"
 description = '''一个简单的货币物品。和一些小彩蛋~'''
 
 [[dependencies.rumemoney]]

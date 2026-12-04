@@ -30,19 +30,19 @@ public class MuCoinSwordItem extends Item {
     private static final String KILLS_KEY = "kills";
     private static final String INIT_KEY = "initialized";
     /** Shared between the item registration durability and getMaxDamage; keep them in sync. */
-    public static final int MAX_DURABILITY = 8989;
+    public static final int MAX_DURABILITY = 8989; // 设计彩蛋 非原版耐久
     private static final double DAMAGE_TIER1 = 8.9;
     private static final double DAMAGE_TIER2 = 18.9;
     private static final double DAMAGE_TIER3 = 89.0;
     private static final int KILLS_TIER2 = 100;
     private static final int KILLS_TIER3 = 1000;
     private static final double ATTACK_SPEED = -2.4;
-    private static final int ENCH_LOOTING_LEVEL = 3;
-    private static final int ENCH_FIRE_ASPECT_LEVEL = 2;
-    private static final int ENCH_UNBREAKING_LEVEL = 10;
-    private static final int ENCH_SWEEPING_EDGE_LEVEL = 8;
-    private static final int NAME_COLOR = 0xFF0000;
-    private static final int LORE_COLOR = 0xFF6B6B;
+    private static final int ENCH_LOOTING_LEVEL = 3; // 原版掠夺上限
+    private static final int ENCH_FIRE_ASPECT_LEVEL = 2; // 原版火焰附加上限
+    private static final int ENCH_UNBREAKING_LEVEL = 10; // 设计值 原版耐久上限 3
+    private static final int ENCH_SWEEPING_EDGE_LEVEL = 8; // 设计值 原版横扫之刃上限 3
+    private static final int NAME_COLOR = 0xFF0000; // 纯红 名字颜色
+    private static final int LORE_COLOR = 0xFF6B6B; // 淡红 lore 颜色
 
     public MuCoinSwordItem(Properties properties) {
         super(properties);

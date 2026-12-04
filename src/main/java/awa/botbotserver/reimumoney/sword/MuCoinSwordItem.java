@@ -31,11 +31,6 @@ public class MuCoinSwordItem extends Item {
     private static final String INIT_KEY = "initialized";
     /** Shared between the item registration durability and getMaxDamage; keep them in sync. */
     public static final int MAX_DURABILITY = 8989; // 设计彩蛋 非原版耐久
-    private static final double DAMAGE_TIER1 = 8.9;
-    private static final double DAMAGE_TIER2 = 18.9;
-    private static final double DAMAGE_TIER3 = 89.0;
-    private static final int KILLS_TIER2 = 100;
-    private static final int KILLS_TIER3 = 1000;
     private static final double ATTACK_SPEED = -2.4;
     private static final int ENCH_LOOTING_LEVEL = 3; // 原版掠夺上限
     private static final int ENCH_FIRE_ASPECT_LEVEL = 2; // 原版火焰附加上限
@@ -65,7 +60,7 @@ public class MuCoinSwordItem extends Item {
     }
 
     public static ItemAttributeModifiers createAttributes() {
-        return attributeModifiers(DAMAGE_TIER1);
+        return attributeModifiers(getDamageForTier(getTier(0)));
     }
 
     @Override
@@ -135,18 +130,11 @@ public class MuCoinSwordItem extends Item {
     }
 
     public static int getTier(int kills) {
-        if (kills >= KILLS_TIER3) return 3;
-        if (kills >= KILLS_TIER2) return 2;
-        return 1;
+        return CoinSwordTier.tier(kills);
     }
 
     public static double getDamageForTier(int tier) {
-        return switch (tier) {
-            case 1 -> DAMAGE_TIER1;
-            case 2 -> DAMAGE_TIER2;
-            case 3 -> DAMAGE_TIER3;
-            default -> DAMAGE_TIER1;
-        };
+        return CoinSwordTier.damageForTier(tier);
     }
 
     private static Holder<Enchantment> lookupEnchantment(HolderLookup.Provider registries, ResourceKey<Enchantment> key) {

@@ -4,43 +4,57 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// 分档表跟 MuCoinSwordItem 的死数值对齐 这里不碰游戏类 用纯函数重建判定
+// 直接打 CoinSwordTier 的真实实现 源码阈值一改这里就红
 class CoinSwordTierTest {
 
-    private static final int KILLS_TIER2 = 100;
-    private static final int KILLS_TIER3 = 1000;
-    private static final double DAMAGE_TIER1 = 8.9;
-    private static final double DAMAGE_TIER2 = 18.9;
-    private static final double DAMAGE_TIER3 = 89.0;
-
-    private static double damageForKills(int kills) {
-        if (kills >= KILLS_TIER3) return DAMAGE_TIER3;
-        if (kills >= KILLS_TIER2) return DAMAGE_TIER2;
-        return DAMAGE_TIER1;
+    @Test
+    void zeroKillsIsFirstTier() {
+        assertEquals(1, CoinSwordTier.tier(0));
     }
 
     @Test
-    void newSwordDealsFirstStageDamage() {
-        assertEquals(8.9, damageForKills(0), 1e-9);
+    void ninetyNineKillsStaysFirstTier() {
+        assertEquals(1, CoinSwordTier.tier(99));
     }
 
     @Test
-    void ninetyNineKillsStillFirstStage() {
-        assertEquals(8.9, damageForKills(99), 1e-9);
+    void hundredKillsIsSecondTier() {
+        assertEquals(2, CoinSwordTier.tier(100));
     }
 
     @Test
-    void hundredKillsReachesSecondStage() {
-        assertEquals(18.9, damageForKills(100), 1e-9);
+    void nineHundredNinetyNineKillsStaysSecondTier() {
+        assertEquals(2, CoinSwordTier.tier(999));
     }
 
     @Test
-    void nineHundredNinetyNineKillsStillSecondStage() {
-        assertEquals(18.9, damageForKills(999), 1e-9);
+    void thousandKillsIsThirdTier() {
+        assertEquals(3, CoinSwordTier.tier(1000));
     }
 
     @Test
-    void thousandKillsReachesThirdStage() {
-        assertEquals(89.0, damageForKills(1000), 1e-9);
+    void negativeKillsFallsBackToFirstTier() {
+        assertEquals(1, CoinSwordTier.tier(-1));
+    }
+
+    @Test
+    void firstTierDealsEightPointNine() {
+        assertEquals(8.9, CoinSwordTier.damageForTier(1), 1e-9);
+    }
+
+    @Test
+    void secondTierDealsEighteenPointNine() {
+        assertEquals(18.9, CoinSwordTier.damageForTier(2), 1e-9);
+    }
+
+    @Test
+    void thirdTierDealsEightyNine() {
+        assertEquals(89.0, CoinSwordTier.damageForTier(3), 1e-9);
+    }
+
+    @Test
+    void unknownTierFallsBackToFirstTierDamage() {
+        assertEquals(8.9, CoinSwordTier.damageForTier(0), 1e-9);
+        assertEquals(8.9, CoinSwordTier.damageForTier(4), 1e-9);
     }
 }

@@ -2,7 +2,7 @@ package awa.botbotserver.reimumoney.sword;
 
 /**
  * 分档纯逻辑 不引用 Minecraft 类 单测直接打这里
- * 数值来自项目设计表 README 成长型神剑 非原版
+ * 5 个分档常量均为设计值 参照 README 功能列表的成长型神剑说明 非原版数值
  */
 public final class CoinSwordTier {
 

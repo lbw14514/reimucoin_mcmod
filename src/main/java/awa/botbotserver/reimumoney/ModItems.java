@@ -11,7 +11,7 @@ public final class ModItems {
 
     public static final DeferredItem<Item> REIMU_COIN = ITEMS.registerSimpleItem(
             "reimu_coin",
-            new Item.Properties().stacksTo(64)
+            new Item.Properties().stacksTo(64) // 原版默认最大堆叠
     );
 
     public static final DeferredItem<Item> MU_COIN_SWORD = ITEMS.registerItem(

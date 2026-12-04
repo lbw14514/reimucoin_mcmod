@@ -29,9 +29,9 @@ public class MuCoinSwordItem extends Item {
 
     private static final String KILLS_KEY = "kills";
     private static final String INIT_KEY = "initialized";
-    /** Shared between the item registration durability and getMaxDamage; keep them in sync. */
+    /** 物品注册时的耐久值 同时写入 ModItems 的 durability 属性 */
     public static final int MAX_DURABILITY = 8989; // 设计彩蛋 非原版耐久
-    private static final double ATTACK_SPEED = -2.4;
+    private static final double ATTACK_SPEED = -2.4; // 原版剑的攻击速度修饰值
     private static final int ENCH_LOOTING_LEVEL = 3; // 原版掠夺上限
     private static final int ENCH_FIRE_ASPECT_LEVEL = 2; // 原版火焰附加上限
     private static final int ENCH_UNBREAKING_LEVEL = 10; // 设计值 原版耐久上限 3
@@ -82,27 +82,17 @@ public class MuCoinSwordItem extends Item {
             applyDefaultEnchantments(stack, registries);
         }
         if (!stack.has(DataComponents.CUSTOM_DATA)) {
-            setKills(stack, 0);
+            setKills(stack, 0); // 内部已更新属性与 lore
         } else {
             updateAttributes(stack);
+            updateLore(stack);
         }
-        updateLore(stack);
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putByte(INIT_KEY, (byte) 1));
     }
 
     @Override
     public boolean isEnchantable(ItemStack stack) {
         return false;
-    }
-
-    @Override
-    public boolean isDamageable(ItemStack stack) {
-        return true;
-    }
-
-    @Override
-    public int getMaxDamage(ItemStack stack) {
-        return MAX_DURABILITY;
     }
 
     @Override

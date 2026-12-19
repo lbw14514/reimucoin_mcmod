@@ -45,9 +45,11 @@ Linux 与 macOS 使用 `./gradlew build --console=plain --no-daemon` 产物位�
 
 银行界面背景保持 `textures/gui/bank.png` 不动 尺寸 256×180
 
-四色钱币图标位于 `textures/gui/coins/` 为 64×64 透明底 界面按 16×16 绘制 对应金 铜 铁 铝四种面额
+四色钱币图标位于 `textures/gui/coins/` 为 128×128 透明底 界面按 32×32 绘制为 2×2 卡片 对应金 铜 铁 铝四种面额 绘制时传完整源尺寸避免只取左上角
 
-ATM 使用 `textures/block/atm_front.png` `atm_side.png` `atm_top.png` `atm_back.png` 四张 256×256 贴图 模型是宽 10/16 高 1 深 8/16 的窄机身 正面 背面 侧面与顶部保留各自视角比例 背面附图经居中裁切适配机身
+ATM 使用 `textures/block/atm_front.png` `atm_side.png` `atm_top.png` `atm_back.png` 四张 256×256 贴图 模型是宽 10/16 高 1 深 8/16 的窄机身 正面 背面 侧面与顶部保留各自视角比例 背面附图经居中裁切适配机身 底部四块金属框用 `atm_base.png` 填满完整方块底面
+
+26.1.2 的物品显示需要 `assets/rumemoney/items/` 下的物品模型定义 `reimu_coin.json` 和 `atm.json` 分别指向 `models/item/` 模型 只有旧版模型文件会显示紫黑缺失贴图
 
 ## 许可
 

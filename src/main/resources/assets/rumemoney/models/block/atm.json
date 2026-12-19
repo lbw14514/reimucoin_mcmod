@@ -5,6 +5,7 @@
     "back": "rumemoney:block/atm_back",
     "side": "rumemoney:block/atm_side",
     "top": "rumemoney:block/atm_top",
+    "base": "rumemoney:block/atm_base",
     "particle": "rumemoney:block/atm_front"
   },
   "elements": [
@@ -18,6 +19,54 @@
         "west": { "texture": "#side", "uv": [0, 0, 16, 16] },
         "up": { "texture": "#top", "uv": [0, 0, 16, 16] },
         "down": { "texture": "#top", "uv": [0, 0, 16, 16] }
+      }
+    },
+    {
+      "from": [0, 0, 0],
+      "to": [16, 1, 4],
+      "faces": {
+        "north": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "south": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "east": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "west": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "up": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#base", "uv": [0, 0, 16, 16] }
+      }
+    },
+    {
+      "from": [0, 0, 12],
+      "to": [16, 1, 16],
+      "faces": {
+        "north": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "south": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "east": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "west": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "up": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#base", "uv": [0, 0, 16, 16] }
+      }
+    },
+    {
+      "from": [0, 0, 4],
+      "to": [3, 1, 12],
+      "faces": {
+        "north": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "south": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "east": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "west": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "up": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#base", "uv": [0, 0, 16, 16] }
+      }
+    },
+    {
+      "from": [13, 0, 4],
+      "to": [16, 1, 12],
+      "faces": {
+        "north": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "south": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "east": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "west": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "up": { "texture": "#base", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#base", "uv": [0, 0, 16, 16] }
       }
     }
   ]

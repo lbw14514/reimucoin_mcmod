@@ -47,9 +47,11 @@ Linux 与 macOS 使用 `./gradlew build --console=plain --no-daemon` 产物位�
 
 四色钱币图标位于 `textures/gui/coins/` 为 128×128 透明底 界面按 32×32 绘制为 2×2 卡片 对应金 铜 铁 铝四种面额 绘制时传完整源尺寸避免只取左上角
 
-ATM 使用 `textures/block/atm_front.png` `atm_side.png` `atm_top.png` `atm_back.png` 四张 256×256 贴图 模型是宽 10/16 高 1 深 8/16 的窄机身 正面 背面 侧面与顶部保留各自视角比例 背面附图经居中裁切适配机身 底部四块金属框用 `atm_base.png` 填满完整方块底面
+ATM 使用 `textures/block/atm_front.png` `atm_side.png` `atm_top.png` `atm_back.png` 四张 256×256 贴图 世界模型 `models/block/atm_lower.json` 与 `atm_upper.json` 各占一整格 宽 16 高 16 深 14 上下拼成宽 1 高 2 的柜体 正面 背面 侧面按上下半区使用 UV 拼合 顶部用 `atm_top.png` 最底用 `atm_base.png` 封底 不再使用伸出机身的底座框 `models/block/atm.json` 只给物品栏图标使用
 
 26.1.2 的物品显示需要 `assets/rumemoney/items/` 下的物品模型定义 `reimu_coin.json` 和 `atm.json` 分别指向 `models/item/` 模型 只有旧版模型文件会显示紫黑缺失贴图
+
+ATM 方块带 `half=lower` 与 `half=upper` 状态 放置时生成上半 任一半被破坏时只掉一个物品 上半掉落由 `AtmBlock.playerWillDestroy` 补发 战利品表只在下半状态产出
 
 ## 许可
 

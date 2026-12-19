@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "rumemoney:block/atm"
+    "half=lower": {
+      "model": "rumemoney:block/atm_lower"
+    },
+    "half=upper": {
+      "model": "rumemoney:block/atm_upper"
     }
   }
 }

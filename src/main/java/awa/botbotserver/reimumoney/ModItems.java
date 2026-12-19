@@ -13,7 +13,7 @@ public final class ModItems {
     public static final DeferredItem<Item> REIMU_COIN = ITEMS.registerItem(
             "reimu_coin",
             BankCardItem::new,
-            new Item.Properties().stacksTo(64) // 保留原物品注册名与堆叠上限
+            properties -> properties.stacksTo(64) // 保留原物品注册名与堆叠上限
     );
 
     public static final DeferredItem<BlockItem> ATM = ITEMS.registerSimpleBlockItem(ModBlocks.ATM);

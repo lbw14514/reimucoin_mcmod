@@ -10,9 +10,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MoneyMod.MOD_ID);
 
-    public static final DeferredBlock<AtmBlock> ATM = BLOCKS.register(
+    public static final DeferredBlock<AtmBlock> ATM = BLOCKS.registerBlock(
             "atm",
-            () -> new AtmBlock(BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.METAL))
+            AtmBlock::new,
+            properties -> properties.strength(3.5F).sound(SoundType.METAL)
     );
 
     private ModBlocks() {

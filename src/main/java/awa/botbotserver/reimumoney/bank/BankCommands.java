@@ -10,11 +10,12 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-@EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public final class BankCommands {
     private BankCommands() {
     }
@@ -23,7 +24,7 @@ public final class BankCommands {
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(Commands.literal("rumemoney")
-                .requires(source -> source.hasPermission(2))
+                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("add")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("amount", LongArgumentType.longArg(1L))
@@ -37,7 +38,7 @@ public final class BankCommands {
     private static int add(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer target = EntityArgument.getPlayer(context, "player");
         long amount = LongArgumentType.getLong(context, "amount");
-        BankAccountData accounts = BankAccountData.get(target.serverLevel());
+        BankAccountData accounts = BankAccountData.get(target.level());
         if (!accounts.credit(target.getUUID(), amount)) {
             context.getSource().sendFailure(Component.translatable("commands.rumemoney.overflow"));
             return 0;
@@ -55,7 +56,7 @@ public final class BankCommands {
     private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer target = EntityArgument.getPlayer(context, "player");
         long amount = LongArgumentType.getLong(context, "amount");
-        BankAccountData accounts = BankAccountData.get(target.serverLevel());
+        BankAccountData accounts = BankAccountData.get(target.level());
         if (!accounts.debit(target.getUUID(), amount)) {
             long balance = accounts.balanceOf(target.getUUID());
             context.getSource().sendFailure(Component.translatable(

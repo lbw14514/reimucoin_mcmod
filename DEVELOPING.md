@@ -2,6 +2,13 @@
 
 面向修改代码与自行构建的开发者 普通使用者请看 README.md
 
+## 环境
+
+- Minecraft 26.1.2
+- NeoForge 26.1.2.130
+- Java 25
+- Gradle 9.2.1 由仓库内包装器提供
+
 ## 构建
 
 Windows
@@ -30,7 +37,9 @@ Linux 与 macOS 使用 `./gradlew build --console=plain --no-daemon` 产物位�
 
 ## 账户实现
 
-余额以 UUID 为键保存在主世界 SavedData 对象 `rumemoney_bank` 中 文件位于世界存档的 `data/rumemoney_bank.dat` 打开界面只读 数据通过两个整形槽同步完整长整形
+余额以 UUID 为键保存在主世界的 SavedData 对象 `rumemoney:bank` 中 使用数据编解码器持久化 文件位于世界存档的 `data/rumemoney/bank.dat` 打开界面只读 数据通过两个整形槽同步完整长整形
+
+26.1.2 的 SavedData 改为 Codec 持久化 本分支不自动读取 1.21.1 的 `data/rumemoney_bank.dat` 旧余额文件
 
 命令 `/rumemoney add|remove <玩家> <金额>` 由服务端修改余额 金额单位为铝梦币 根命令要求权限等级 2
 

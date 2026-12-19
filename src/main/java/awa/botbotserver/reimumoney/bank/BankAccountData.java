@@ -1,49 +1,53 @@
 package awa.botbotserver.reimumoney.bank;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import com.mojang.serialization.Codec;
+import awa.botbotserver.reimumoney.MoneyMod;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 public class BankAccountData extends SavedData {
-    private static final String FILE_ID = "rumemoney_bank";
-    private static final String BALANCES_TAG = "balances";
-    private static final SavedData.Factory<BankAccountData> FACTORY =
-            new SavedData.Factory<>(BankAccountData::new, BankAccountData::load);
+    public static final Codec<BankAccountData> CODEC = Codec.unboundedMap(Codec.STRING, Codec.LONG)
+            .xmap(BankAccountData::fromMap, BankAccountData::toMap);
+    private static final SavedDataType<BankAccountData> TYPE = new SavedDataType<>(
+            Identifier.fromNamespaceAndPath(MoneyMod.MOD_ID, "bank"),
+            BankAccountData::new,
+            CODEC
+    );
 
     private final BankLedger ledger = new BankLedger();
 
     public static BankAccountData get(ServerLevel level) {
         ServerLevel overworld = level.getServer().overworld();
-        return overworld.getDataStorage().computeIfAbsent(FACTORY, FILE_ID);
+        return overworld.getDataStorage().computeIfAbsent(TYPE);
     }
 
-    public static BankAccountData load(CompoundTag tag, HolderLookup.Provider registries) {
+    private static BankAccountData fromMap(Map<String, Long> stored) {
         BankAccountData data = new BankAccountData();
-        CompoundTag stored = tag.getCompound(BALANCES_TAG);
-        for (String key : stored.getAllKeys()) {
+        stored.forEach((key, balance) -> {
+            if (balance <= 0) {
+                return;
+            }
             try {
                 UUID playerId = UUID.fromString(key);
-                long balance = stored.getLong(key);
-                if (balance > 0) {
-                    data.ledger.credit(playerId, balance);
-                }
+                data.ledger.credit(playerId, balance);
             } catch (IllegalArgumentException badKey) {
                 // 损坏的账号键跳过 其他玩家余额仍可读取
             }
-        }
+        });
         return data;
     }
 
-    @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        CompoundTag stored = new CompoundTag();
-        ledger.entries().forEach((playerId, balance) ->
-                stored.putLong(playerId.toString(), balance));
-        tag.put(BALANCES_TAG, stored);
-        return tag;
+    private static Map<String, Long> toMap(BankAccountData data) {
+        Map<String, Long> stored = new HashMap<>();
+        data.ledger.entries().forEach((playerId, balance) ->
+                stored.put(playerId.toString(), balance));
+        return stored;
     }
 
     public long balanceOf(UUID playerId) {

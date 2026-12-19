@@ -37,7 +37,7 @@ public class BankMenu extends AbstractContainerMenu {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             throw new IllegalStateException("银行菜单只能在服务端创建");
         }
-        BankAccountData accounts = BankAccountData.get(serverPlayer.serverLevel());
+        BankAccountData accounts = BankAccountData.get(serverPlayer.level());
         return new BankMenu(containerId, inventory, new AccountView(accounts, serverPlayer.getUUID()));
     }
 

@@ -21,6 +21,6 @@ public class AtmBlock extends Block {
         if (player instanceof ServerPlayer serverPlayer) {
             BankMenu.open(serverPlayer, Component.translatable("screen.rumemoney.atm"));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 }

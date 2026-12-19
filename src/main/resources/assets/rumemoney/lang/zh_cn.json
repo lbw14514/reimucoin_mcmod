@@ -1,12 +1,17 @@
 {
-  "item.rumemoney.reimu_coin": "灵梦币",
-  "item.rumemoney.mu_coin_sword": "梦币之剑",
-  "item.rumemoney.mu_coin_sword.stage": "阶段: %1$s | 伤害: %2$s | 击杀: %3$s",
-  "item.rumemoney.mu_coin_sword.stage1": "第一阶段",
-  "item.rumemoney.mu_coin_sword.stage2": "第二阶段",
-  "item.rumemoney.mu_coin_sword.stage3": "第三阶段",
-  "item.rumemoney.mu_coin_sword.lore1": "使用灵梦币合成的武器",
-  "item.rumemoney.mu_coin_sword.lore2": "嗯 散发着金钱的香味",
-  "item.rumemoney.mu_coin_sword.lore3": "[穷酸味]",
-  "item.rumemoney.enchanted_reimu": "可食用附魔灵梦"
+  "item.rumemoney.reimu_coin": "灵梦农村商业银行掌上银行",
+  "block.rumemoney.atm": "灵梦农村商业银行自动柜员机",
+  "screen.rumemoney.mobile_bank": "灵梦农村商业银行掌上银行",
+  "screen.rumemoney.atm": "灵梦农村商业银行自动柜员机",
+  "gui.rumemoney.subtitle": "数字账户",
+  "gui.rumemoney.total_balance": "账户总余额（铝梦币）",
+  "gui.rumemoney.gold": "金梦币",
+  "gui.rumemoney.copper": "铜梦币",
+  "gui.rumemoney.iron": "铁梦币",
+  "gui.rumemoney.aluminum": "铝梦币",
+  "gui.rumemoney.exchange_rate": "1 金 = 10 铜 = 100 铁 = 1000 铝",
+  "commands.rumemoney.add.success": "已为 %s 增加 %s 铝梦币，当前余额 %s 铝梦币",
+  "commands.rumemoney.remove.success": "已从 %s 扣除 %s 铝梦币，当前余额 %s 铝梦币",
+  "commands.rumemoney.remove.insufficient": "%s 的余额不足，无法扣除 %s 铝梦币，当前余额 %s 铝梦币",
+  "commands.rumemoney.overflow": "余额已达上限，无法继续增加"
 }

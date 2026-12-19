@@ -8,6 +8,8 @@ public class MoneyMod {
     public static final String MOD_ID = "rumemoney";
 
     public MoneyMod(IEventBus modEventBus) {
+        ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
+        ModMenus.register(modEventBus);
     }
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "rumemoney:item/mu_coin_sword"
-  }
-}

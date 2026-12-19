@@ -4,64 +4,37 @@
 
 ## 构建
 
-在项目根目录执行
+Windows
 
 ```bat
-.\gradlew.bat build
+.\gradlew.bat build --console=plain --no-daemon
 ```
 
-Linux 与 macOS 使用
-
-```bash
-./gradlew build
-```
-
-构建完成后 模组文件位于
-
-```text
-build/libs/
-```
-
-清理构建输出
-
-```bat
-.\gradlew.bat clean
-```
-
-## 开发运行
-
-启动客户端开发环境
-
-```bat
-.\gradlew.bat runClient
-```
-
-启动服务端开发环境
-
-```bat
-.\gradlew.bat runServer
-```
+Linux 与 macOS 使用 `./gradlew build --console=plain --no-daemon` 产物位于 `build/libs/`
 
 ## 测试
 
 ```bat
-.\gradlew.bat test
+.\gradlew.bat test --console=plain --no-daemon
 ```
 
-分档逻辑位于 `CoinSwordTier` 纯函数类 单元测试见 `src/test` 下的 `CoinSwordTierTest`
+测试覆盖面额拆分 数字格式化 玩家余额增减 溢出与存档往返
 
-## 项目结构
+## 结构
 
-```text
-src/main/java/                        Java 源代码
-src/main/resources/                   模组元数据和资源
-src/main/resources/assets/rumemoney/  语言 模型和纹理
-src/test/java/                        单元测试
-build.gradle                          Gradle 构建配置
-settings.gradle                       Gradle 项目配置
-gradlew                               通用 Gradle Wrapper 脚本
-gradlew.bat                           Windows Gradle Wrapper 脚本
-```
+- `src/main/java/awa/botbotserver/reimumoney/bank/` 数字账户 币值换算 银行菜单 界面与命令
+- `src/main/java/awa/botbotserver/reimumoney/atm/` 自动柜员机方块
+- `src/main/resources/assets/rumemoney/` 中英文文本 模型 占位贴图
+- `src/main/resources/data/rumemoney/loot_table/` 被挖掘后的方块掉落
+- `src/test/java/` 单元测试
+
+## 账户实现
+
+余额以 UUID 为键保存在主世界 SavedData 对象 `rumemoney_bank` 中 文件位于世界存档的 `data/rumemoney_bank.dat` 打开界面只读 数据通过两个整形槽同步完整长整形
+
+命令 `/rumemoney add|remove <玩家> <金额>` 由服务端修改余额 金额单位为铝梦币 根命令要求权限等级 2
+
+ATM 与界面贴图均为占位资源 路径 `textures/block/atm_*.png` 和 `textures/gui/bank.png` 替换时要保持文件名与尺寸 界面背景为 256×180
 
 ## 许可
 

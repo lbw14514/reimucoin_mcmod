@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "rumemoney:block/atm"
+    }
+  }
+}

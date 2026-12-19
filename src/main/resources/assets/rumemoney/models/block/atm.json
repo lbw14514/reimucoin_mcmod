@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "rumemoney:block/atm_top",
+    "up": "rumemoney:block/atm_top",
+    "north": "rumemoney:block/atm_front",
+    "south": "rumemoney:block/atm_side",
+    "west": "rumemoney:block/atm_side",
+    "east": "rumemoney:block/atm_side",
+    "particle": "rumemoney:block/atm_side"
+  }
+}

@@ -1,12 +1,17 @@
 {
-  "item.rumemoney.reimu_coin": "Reimu Coin",
-  "item.rumemoney.mu_coin_sword": "Mu-Coin Sword",
-  "item.rumemoney.mu_coin_sword.stage": "Stage: %1$s | Damage: %2$s | Kills: %3$s",
-  "item.rumemoney.mu_coin_sword.stage1": "Stage 1",
-  "item.rumemoney.mu_coin_sword.stage2": "Stage 2",
-  "item.rumemoney.mu_coin_sword.stage3": "Stage 3",
-  "item.rumemoney.mu_coin_sword.lore1": "A weapon crafted from Reimu Coins",
-  "item.rumemoney.mu_coin_sword.lore2": "Hmm does it smell like money",
-  "item.rumemoney.mu_coin_sword.lore3": "[Or is it just cheap]",
-  "item.rumemoney.enchanted_reimu": "Enchanted Reimu"
+  "item.rumemoney.reimu_coin": "Reimu Rural Commercial Bank Mobile Bank",
+  "block.rumemoney.atm": "Reimu Rural Commercial Bank ATM",
+  "screen.rumemoney.mobile_bank": "Reimu Rural Commercial Bank Mobile Bank",
+  "screen.rumemoney.atm": "Reimu Rural Commercial Bank ATM",
+  "gui.rumemoney.subtitle": "Digital account",
+  "gui.rumemoney.total_balance": "Total balance (aluminum coins)",
+  "gui.rumemoney.gold": "Gold Dream Coin",
+  "gui.rumemoney.copper": "Copper Dream Coin",
+  "gui.rumemoney.iron": "Iron Dream Coin",
+  "gui.rumemoney.aluminum": "Aluminum Dream Coin",
+  "gui.rumemoney.exchange_rate": "1 Gold = 10 Copper = 100 Iron = 1000 Aluminum",
+  "commands.rumemoney.add.success": "Added %2$s aluminum coins to %1$s, balance %3$s",
+  "commands.rumemoney.remove.success": "Removed %2$s aluminum coins from %1$s, balance %3$s",
+  "commands.rumemoney.remove.insufficient": "%1$s only has %3$s aluminum coins, cannot remove %2$s",
+  "commands.rumemoney.overflow": "The balance has reached the storage limit"
 }

@@ -7,7 +7,7 @@ modId = "rumemoney"
 version = "${version}"
 displayName = "灵梦货币"
 authors = "宇佐煎香鱼"
-description = '''一个简单的货币物品 和一些小彩蛋'''
+description = '''灵梦农村商业银行数字账户与自动柜员机'''
 
 [[dependencies.rumemoney]]
 modId = "neoforge"

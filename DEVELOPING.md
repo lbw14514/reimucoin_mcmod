@@ -31,7 +31,7 @@ Linux 与 macOS 使用 `./gradlew build --console=plain --no-daemon` 产物位�
 
 - `src/main/java/awa/botbotserver/reimumoney/bank/` 数字账户 币值换算 银行菜单 界面与命令
 - `src/main/java/awa/botbotserver/reimumoney/atm/` 自动柜员机方块
-- `src/main/resources/assets/rumemoney/` 中英文文本 模型 占位贴图
+ - `src/main/resources/assets/rumemoney/` 中英文文本 模型 贴图资源
 - `src/main/resources/data/rumemoney/loot_table/` 被挖掘后的方块掉落
 - `src/test/java/` 单元测试
 
@@ -43,7 +43,11 @@ Linux 与 macOS 使用 `./gradlew build --console=plain --no-daemon` 产物位�
 
 命令 `/rumemoney add|remove <玩家> <金额>` 由服务端修改余额 金额单位为铝梦币 根命令要求权限等级 2
 
-ATM 与界面贴图均为占位资源 路径 `textures/block/atm_*.png` 和 `textures/gui/bank.png` 替换时要保持文件名与尺寸 界面背景为 256×180
+银行界面背景保持 `textures/gui/bank.png` 不动 尺寸 256×180
+
+四色钱币图标位于 `textures/gui/coins/` 为 64×64 透明底 界面按 16×16 绘制 对应金 铜 铁 铝四种面额
+
+ATM 使用 `textures/block/atm_front.png` `atm_side.png` `atm_top.png` `atm_back.png` 四张 256×256 贴图 模型是宽 10/16 高 1 深 8/16 的窄机身 正面 背面 侧面与顶部保留各自视角比例 背面附图经居中裁切适配机身
 
 ## 许可
 

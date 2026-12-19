@@ -1,12 +1,24 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "minecraft:block/block",
   "textures": {
-    "down": "rumemoney:block/atm_top",
-    "up": "rumemoney:block/atm_top",
-    "north": "rumemoney:block/atm_front",
-    "south": "rumemoney:block/atm_side",
-    "west": "rumemoney:block/atm_side",
-    "east": "rumemoney:block/atm_side",
-    "particle": "rumemoney:block/atm_side"
-  }
+    "front": "rumemoney:block/atm_front",
+    "back": "rumemoney:block/atm_back",
+    "side": "rumemoney:block/atm_side",
+    "top": "rumemoney:block/atm_top",
+    "particle": "rumemoney:block/atm_front"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 4],
+      "to": [13, 16, 12],
+      "faces": {
+        "north": { "texture": "#front", "uv": [0, 0, 16, 16] },
+        "south": { "texture": "#back", "uv": [0, 0, 16, 16] },
+        "east": { "texture": "#side", "uv": [0, 0, 16, 16] },
+        "west": { "texture": "#side", "uv": [0, 0, 16, 16] },
+        "up": { "texture": "#top", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#top", "uv": [0, 0, 16, 16] }
+      }
+    }
+  ]
 }

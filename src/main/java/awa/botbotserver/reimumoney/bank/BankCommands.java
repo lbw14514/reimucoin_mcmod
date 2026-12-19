@@ -3,6 +3,7 @@ package awa.botbotserver.reimumoney.bank;
 import awa.botbotserver.reimumoney.MoneyMod;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -27,53 +28,48 @@ public final class BankCommands {
                 .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("add")
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("amount", LongArgumentType.longArg(1L))
-                                        .executes(BankCommands::add))))
+                                .then(change(CoinType.GOLD, true))
+                                .then(change(CoinType.COPPER, true))
+                                .then(change(CoinType.IRON, true))
+                                .then(change(CoinType.ALUMINUM, true))))
                 .then(Commands.literal("remove")
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("amount", LongArgumentType.longArg(1L))
-                                        .executes(BankCommands::remove)))));
+                                .then(change(CoinType.GOLD, false))
+                                .then(change(CoinType.COPPER, false))
+                                .then(change(CoinType.IRON, false))
+                                .then(change(CoinType.ALUMINUM, false)))));
     }
 
-    private static int add(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+    private static LiteralArgumentBuilder<CommandSourceStack> change(CoinType type, boolean increase) {
+        return Commands.literal(type.id())
+                .then(Commands.argument("amount", LongArgumentType.longArg(1L))
+                        .executes(context -> apply(context, type, increase)));
+    }
+
+    private static int apply(CommandContext<CommandSourceStack> context, CoinType type, boolean increase) throws CommandSyntaxException {
         ServerPlayer target = EntityArgument.getPlayer(context, "player");
         long amount = LongArgumentType.getLong(context, "amount");
         BankAccountData accounts = BankAccountData.get(target.level());
-        if (!accounts.credit(target.getUUID(), amount)) {
-            context.getSource().sendFailure(Component.translatable("commands.rumemoney.overflow"));
+        Component coinName = Component.translatable("gui.rumemoney." + type.id());
+        boolean changed = increase
+                ? accounts.credit(target.getUUID(), type, amount)
+                : accounts.debit(target.getUUID(), type, amount);
+        if (!changed) {
+            if (increase) {
+                context.getSource().sendFailure(Component.translatable(
+                        "commands.rumemoney.overflow", target.getDisplayName(), coinName));
+            } else {
+                long balance = accounts.balanceOf(target.getUUID(), type);
+                context.getSource().sendFailure(Component.translatable(
+                        "commands.rumemoney.remove.insufficient",
+                        target.getDisplayName(), coinName, Currency.format(amount), Currency.format(balance)));
+            }
             return 0;
         }
-        long balance = accounts.balanceOf(target.getUUID());
+        long balance = accounts.balanceOf(target.getUUID(), type);
+        String key = increase ? "commands.rumemoney.add.success" : "commands.rumemoney.remove.success";
         context.getSource().sendSuccess(() -> Component.translatable(
-                "commands.rumemoney.add.success",
-                target.getDisplayName(),
-                Currency.format(amount),
-                Currency.format(balance)
-        ), false);
-        return 1;
-    }
-
-    private static int remove(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ServerPlayer target = EntityArgument.getPlayer(context, "player");
-        long amount = LongArgumentType.getLong(context, "amount");
-        BankAccountData accounts = BankAccountData.get(target.level());
-        if (!accounts.debit(target.getUUID(), amount)) {
-            long balance = accounts.balanceOf(target.getUUID());
-            context.getSource().sendFailure(Component.translatable(
-                    "commands.rumemoney.remove.insufficient",
-                    target.getDisplayName(),
-                    Currency.format(amount),
-                    Currency.format(balance)
-            ));
-            return 0;
-        }
-        long balance = accounts.balanceOf(target.getUUID());
-        context.getSource().sendSuccess(() -> Component.translatable(
-                "commands.rumemoney.remove.success",
-                target.getDisplayName(),
-                Currency.format(amount),
-                Currency.format(balance)
-        ), false);
+                key, target.getDisplayName(), Currency.format(amount), coinName, Currency.format(balance)), false);
         return 1;
     }
 }

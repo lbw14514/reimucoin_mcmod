@@ -37,25 +37,23 @@ public class BankScreen extends AbstractContainerScreen<BankMenu> {
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         graphics.text(font, title, 42, 13, TITLE_COLOR, false);
         graphics.text(font, Component.translatable("gui.rumemoney.subtitle"), 42, 27, SUBTITLE_COLOR, false);
-        graphics.text(font, Component.translatable("gui.rumemoney.total_balance"), 16, 55, MUTED_COLOR, false);
+        graphics.text(font, Component.translatable("gui.rumemoney.balance_overview"), 16, 55, MUTED_COLOR, false);
 
-        long total = menu.getBalance();
-        String amount = Currency.format(total);
-        float scale = Math.min(2.0F, 208.0F / Math.max(1, font.width(amount)));
+        String headline = Component.translatable("gui.rumemoney.separate_accounts").getString();
+        float headlineScale = Math.min(1.5F, 208.0F / Math.max(1, font.width(headline)));
         graphics.pose().pushMatrix();
         graphics.pose().translate(16.0F, 68.0F);
-        graphics.pose().scale(scale, scale);
-        graphics.text(font, amount, 0, 0, INK_COLOR, false);
+        graphics.pose().scale(headlineScale, headlineScale);
+        graphics.text(font, headline, 0, 0, INK_COLOR, false);
         graphics.pose().popMatrix();
 
-        Currency.Breakdown breakdown = Currency.breakdown(total);
         // 盖住原四行细列表 用大图标卡片替代 原背景文件保持不变
         graphics.fill(8, 96, 248, 165, PAPER_COLOR);
-        drawCoinEntry(graphics, "gold", GOLD_ICON, breakdown.gold(), 8, 96);
-        drawCoinEntry(graphics, "copper", COPPER_ICON, breakdown.copper(), 132, 96);
-        drawCoinEntry(graphics, "iron", IRON_ICON, breakdown.iron(), 8, 132);
-        drawCoinEntry(graphics, "aluminum", ALUMINUM_ICON, breakdown.aluminum(), 132, 132);
-        graphics.centeredText(font, Component.translatable("gui.rumemoney.exchange_rate"), 128, 168, MUTED_COLOR);
+        drawCoinEntry(graphics, "gold", GOLD_ICON, menu.getAmount(CoinType.GOLD), 8, 96);
+        drawCoinEntry(graphics, "copper", COPPER_ICON, menu.getAmount(CoinType.COPPER), 132, 96);
+        drawCoinEntry(graphics, "iron", IRON_ICON, menu.getAmount(CoinType.IRON), 8, 132);
+        drawCoinEntry(graphics, "aluminum", ALUMINUM_ICON, menu.getAmount(CoinType.ALUMINUM), 132, 132);
+        graphics.centeredText(font, Component.translatable("gui.rumemoney.separate_note"), 128, 168, MUTED_COLOR);
     }
 
     private void drawCoinEntry(GuiGraphicsExtractor graphics, String name, Identifier icon, long count, int x, int y) {

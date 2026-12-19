@@ -7,47 +7,61 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class BankLedger {
-    private final Map<UUID, Long> balances = new HashMap<>();
+    private final Map<UUID, long[]> balances = new HashMap<>();
 
-    public long balanceOf(UUID playerId) {
-        return balances.getOrDefault(Objects.requireNonNull(playerId), 0L);
+    public CoinAmounts balanceOf(UUID playerId) {
+        long[] amounts = balances.get(Objects.requireNonNull(playerId));
+        return amounts == null ? CoinAmounts.ZERO : new CoinAmounts(amounts[0], amounts[1], amounts[2], amounts[3]);
     }
 
-    public boolean credit(UUID playerId, long amount) {
+    public long balanceOf(UUID playerId, CoinType type) {
+        Objects.requireNonNull(type);
+        long[] amounts = balances.get(Objects.requireNonNull(playerId));
+        return amounts == null ? 0L : amounts[type.ordinal()];
+    }
+
+    public boolean credit(UUID playerId, CoinType type, long amount) {
         Objects.requireNonNull(playerId);
+        Objects.requireNonNull(type);
         if (amount <= 0) {
-            throw new IllegalArgumentException("增加金额必须为正数");
+            throw new IllegalArgumentException("增加数量必须为正数");
         }
-        long current = balanceOf(playerId);
+        long[] amounts = balances.get(playerId);
+        long current = amounts == null ? 0L : amounts[type.ordinal()];
         long updated;
         try {
             updated = Math.addExact(current, amount);
         } catch (ArithmeticException overflow) {
             return false;
         }
-        balances.put(playerId, updated);
+        if (amounts == null) {
+            amounts = new long[CoinType.values().length];
+            balances.put(playerId, amounts);
+        }
+        amounts[type.ordinal()] = updated;
         return true;
     }
 
-    public boolean debit(UUID playerId, long amount) {
+    public boolean debit(UUID playerId, CoinType type, long amount) {
         Objects.requireNonNull(playerId);
+        Objects.requireNonNull(type);
         if (amount <= 0) {
-            throw new IllegalArgumentException("扣除金额必须为正数");
+            throw new IllegalArgumentException("扣除数量必须为正数");
         }
-        long current = balanceOf(playerId);
-        if (current < amount) {
+        long[] amounts = balances.get(playerId);
+        if (amounts == null || amounts[type.ordinal()] < amount) {
             return false;
         }
-        long updated = current - amount;
-        if (updated == 0) {
+        amounts[type.ordinal()] -= amount;
+        if (balanceOf(playerId).isZero()) {
             balances.remove(playerId);
-        } else {
-            balances.put(playerId, updated);
         }
         return true;
     }
 
-    public Map<UUID, Long> entries() {
-        return Collections.unmodifiableMap(balances);
+    public Map<UUID, CoinAmounts> entries() {
+        Map<UUID, CoinAmounts> snapshot = new HashMap<>();
+        balances.forEach((playerId, unused) -> snapshot.put(playerId, balanceOf(playerId)));
+        return Collections.unmodifiableMap(snapshot);
     }
 }

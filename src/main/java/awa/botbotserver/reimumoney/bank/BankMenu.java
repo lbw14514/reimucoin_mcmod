@@ -14,10 +14,11 @@ import net.minecraft.world.item.ItemStack;
 import java.util.UUID;
 
 public class BankMenu extends AbstractContainerMenu {
+    private static final int DATA_SLOTS = CoinType.values().length * 2;
     private final ContainerData data;
 
     public BankMenu(int containerId, Inventory inventory) {
-        this(containerId, inventory, new SimpleContainerData(2));
+        this(containerId, inventory, new SimpleContainerData(DATA_SLOTS));
     }
 
     private BankMenu(int containerId, Inventory inventory, ContainerData data) {
@@ -41,9 +42,10 @@ public class BankMenu extends AbstractContainerMenu {
         return new BankMenu(containerId, inventory, new AccountView(accounts, serverPlayer.getUUID()));
     }
 
-    public long getBalance() {
-        long low = Integer.toUnsignedLong(data.get(0));
-        long high = Integer.toUnsignedLong(data.get(1));
+    public long getAmount(CoinType type) {
+        int index = type.ordinal() * 2;
+        long low = Integer.toUnsignedLong(data.get(index));
+        long high = Integer.toUnsignedLong(data.get(index + 1));
         return low | (high << 32);
     }
 
@@ -68,12 +70,12 @@ public class BankMenu extends AbstractContainerMenu {
 
         @Override
         public int get(int index) {
-            long balance = accounts.balanceOf(owner);
-            return switch (index) {
-                case 0 -> (int) balance;
-                case 1 -> (int) (balance >>> 32);
-                default -> 0;
-            };
+            if (index < 0 || index >= DATA_SLOTS) {
+                return 0;
+            }
+            CoinType type = CoinType.values()[index / 2];
+            long balance = accounts.balanceOf(owner, type);
+            return (index & 1) == 0 ? (int) balance : (int) (balance >>> 32);
         }
 
         @Override
@@ -83,7 +85,7 @@ public class BankMenu extends AbstractContainerMenu {
 
         @Override
         public int getCount() {
-            return 2;
+            return DATA_SLOTS;
         }
     }
 }

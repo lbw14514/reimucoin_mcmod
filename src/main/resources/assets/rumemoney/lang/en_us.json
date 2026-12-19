@@ -4,14 +4,15 @@
   "screen.rumemoney.mobile_bank": "Reimu Rural Commercial Bank Mobile Bank",
   "screen.rumemoney.atm": "Reimu Rural Commercial Bank ATM",
   "gui.rumemoney.subtitle": "Digital account",
-  "gui.rumemoney.total_balance": "Total balance (aluminum coins)",
+  "gui.rumemoney.balance_overview": "Account balances",
+  "gui.rumemoney.separate_accounts": "Each coin is counted separately",
   "gui.rumemoney.gold": "Gold Dream Coin",
   "gui.rumemoney.copper": "Copper Dream Coin",
   "gui.rumemoney.iron": "Iron Dream Coin",
   "gui.rumemoney.aluminum": "Aluminum Dream Coin",
-  "gui.rumemoney.exchange_rate": "1 Gold = 10 Copper = 100 Iron = 1000 Aluminum",
-  "commands.rumemoney.add.success": "Added %2$s aluminum coins to %1$s, balance %3$s",
-  "commands.rumemoney.remove.success": "Removed %2$s aluminum coins from %1$s, balance %3$s",
-  "commands.rumemoney.remove.insufficient": "%1$s only has %3$s aluminum coins, cannot remove %2$s",
-  "commands.rumemoney.overflow": "The balance has reached the storage limit"
+  "gui.rumemoney.separate_note": "Coin types are independent and never converted",
+  "commands.rumemoney.add.success": "Added %2$s %3$s to %1$s, new balance %4$s",
+  "commands.rumemoney.remove.success": "Removed %2$s %3$s from %1$s, new balance %4$s",
+  "commands.rumemoney.remove.insufficient": "%1$s only has %4$s %2$s, cannot remove %3$s",
+  "commands.rumemoney.overflow": "%1$s has reached the storage limit for %2$s"
 }
